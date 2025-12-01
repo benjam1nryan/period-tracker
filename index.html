@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff6b6b">
+    <meta name="description" content="生理期记录与预测">
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <title>经期助手</title>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>🌸 经期助手</h1>
+        </header>
+
+        <section class="status-card" id="statusCard">
+            <div class="phase-badge" id="phaseBadge">
+                <span class="phase-emoji">📝</span>
+                <span class="phase-name">暂无数据</span>
+            </div>
+            <div class="status-main">
+                <p class="status-day" id="statusDay">请先记录月经周期</p>
+                <p class="status-countdown" id="statusCountdown"></p>
+            </div>
+            <div class="status-hint" id="statusHint">
+                <span class="hint-icon">💡</span>
+                <span class="hint-text">点击下方按钮开始记录</span>
+            </div>
+            <div class="cycle-info" id="cycleInfo"></div>
+        </section>
+
+        <section class="actions">
+            <button class="btn btn-primary" id="btnStartPeriod">
+                <span class="btn-icon">🩸</span>
+                <span>月经来了</span>
+            </button>
+            <button class="btn btn-secondary" id="btnEndPeriod" style="display: none;">
+                <span class="btn-icon">✅</span>
+                <span>月经结束</span>
+            </button>
+        </section>
+
+        <section class="calendar-section">
+            <div class="section-header">
+                <h2>📅 周期日历</h2>
+                <div class="month-nav">
+                    <button class="nav-btn" id="prevMonth">‹</button>
+                    <span id="currentMonth">2024年1月</span>
+                    <button class="nav-btn" id="nextMonth">›</button>
+                </div>
+            </div>
+            <div class="calendar" id="calendar"></div>
+            <div class="calendar-legend">
+                <span class="legend-item"><i class="dot menstrual"></i>月经期</span>
+                <span class="legend-item"><i class="dot follicular"></i>卵泡期</span>
+                <span class="legend-item"><i class="dot ovulation"></i>排卵期</span>
+                <span class="legend-item"><i class="dot luteal"></i>黄体期</span>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <div class="section-header">
+                <h2>📋 历史记录</h2>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-state">暂无记录</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">记录月经</h3>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="inputStartDate">开始日期 <span class="required">*</span></label>
+                    <input type="date" id="inputStartDate" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputEndDate">结束日期 <span class="optional">(可选，结束后再填)</span></label>
+                    <input type="date" id="inputEndDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="inputNotes">备注 <span class="optional">(可选)</span></label>
+                    <input type="text" id="inputNotes" class="form-input" placeholder="如：痛经、量多等">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btnCancel">取消</button>
+                <button class="btn btn-primary" id="btnConfirm">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
